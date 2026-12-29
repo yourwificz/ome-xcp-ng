@@ -1,0 +1,38 @@
+# Local runtime
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ome-work-*/
+.ome-import.*/
+ome-work/
+ome-*-build/
+build/
+dist/
+
+# Appliance media, guest tools and derived outputs
+*.zip
+*.qcow2*
+*.vhd*
+*.vmdk
+*.raw
+*.img
+*.iso
+*.rpm
+*.xva
+*.part
+manifest.json
+helper-kernel
+
+# Local credentials and diagnostics
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.log
+report.txt
+*.dump
+*.bak
+*.swp

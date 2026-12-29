@@ -1,0 +1,29 @@
+name: Test the converter
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Install test dependencies
+        run: |
+          /usr/bin/sudo /usr/bin/apt-get update
+          /usr/bin/sudo /usr/bin/apt-get install -y --no-install-recommends libarchive-tools qemu-utils
+      - name: Validate scripts
+        run: |
+          /bin/bash -n ome_xcp/host.sh
+          /bin/bash -n tests/fake-xe.sh
+          /usr/bin/python3 -I ome.py --help
+      - name: Run offline tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: Convert synthetic images with QEMU
+        run: /usr/bin/python3 -I tests/qemu_roundtrip.py
